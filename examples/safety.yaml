@@ -1,0 +1,16 @@
+rules:
+  - name: Battery getting low
+    when: { field: battery, op: "<=", value: 70 }
+    then: warn
+  - name: Return on low battery
+    when: { field: battery, op: "<=", value: 55 }
+    then: return_home
+  - name: Return on lost link
+    when: { field: link, op: "==", value: 0 }
+    then: return_home
+  - name: Geofence
+    when: { field: distance, op: ">=", value: 500 }
+    then: return_home
+  - name: Critical battery
+    when: { field: battery, op: "<=", value: 10 }
+    then: land
